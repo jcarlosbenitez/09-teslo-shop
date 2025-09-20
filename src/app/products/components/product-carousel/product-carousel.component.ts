@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, input, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, input, OnChanges, SimpleChange, SimpleChanges, viewChild } from '@angular/core';
 import { Navigation, Pagination } from 'swiper/modules';
 import Swiper from 'swiper';
 import 'swiper/css';
@@ -15,16 +15,44 @@ import { ProductImagePipe } from "../../pipes/product-image.pipe";
     height: 500px;
   }`
 })
-export class ProductCarouselComponent implements AfterViewInit  {
+export class ProductCarouselComponent implements AfterViewInit, OnChanges {
 
   images = input.required<string[]>()
   swiperDiv = viewChild.required<ElementRef>('swiperDiv')
+  swiper: Swiper | undefined = undefined
+
+  ngOnChanges(changes: SimpleChanges): void {
+
+    if (changes['images'].firstChange) {
+      return;
+    }
+    this.swiperInit()
+    if (!this.swiper) return
+
+    //  this.swiper.addSlide
+    this.swiper.destroy(true, true)
+    const paginationEl: HTMLDivElement = this.swiperDiv().nativeElement?.querySelector('.swiper-pagination')
+    paginationEl.innerHTML = '';
+
+
+    console.log(paginationEl)
+    setTimeout(() => {
+      this.swiperInit()
+    }, 100);
+    // this.swiperInit()
+    console.log(changes)
+  }
+
 
   ngAfterViewInit(): void {
+    this.swiperInit()
+  }
+
+  swiperInit() {
     const element = this.swiperDiv().nativeElement;
     if (!element) return
 
-    const swiperElement = new Swiper(element, {
+    this.swiper = new Swiper(element, {
       // Optional parameters
       direction: 'horizontal',
       loop: true,
@@ -48,4 +76,5 @@ export class ProductCarouselComponent implements AfterViewInit  {
       },
     });
   }
+
 }

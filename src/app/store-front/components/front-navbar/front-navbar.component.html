@@ -19,7 +19,7 @@
 
       </ul>
     </div>
-    <a  routerLink="/" class="btn btn-ghost text-xl font-montserrat">
+    <a routerLink="/" class="btn btn-ghost text-xl font-montserrat">
       Teslo
       <span class="text-secondary">
 
@@ -39,19 +39,23 @@
     </ul>
   </div>
   <div class="navbar-end gap-4">
+    @if( authService.isAdmin()){
+    <a routerLink="/admin" class="btn text-accent">Admin Panel</a>
+    }
+    <!---->
+
     @if( authService.authStatus() === 'authenticated'){
-      <button clbuttonss="btn btn-ghost">
-        {{authService.user()?.fullName}}
-      </button>
-      <button class="btn btn-sm btn-error"
-      (click)="authService.logout()">
-        Salir
-      </button>
+    <button clbuttonss="btn btn-ghost">
+      {{authService.user()?.fullName}}
+    </button>
+    <button class="btn btn-sm btn-error" (click)="authService.logout()">
+      Salir
+    </button>
     } @else if (authService.authStatus() === 'not-authenticated') {
-      <a routerLink="/auth/login" class="btn btn-primary">Login</a>
+    <a routerLink="/auth/login" class="btn btn-primary">Login</a>
 
     }@else {
-      <a class="btn-ghost">...</a>
+    <a class="btn-ghost">...</a>
     }
   </div>
 </div>

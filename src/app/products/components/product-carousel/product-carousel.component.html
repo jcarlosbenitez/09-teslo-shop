@@ -10,6 +10,12 @@
       [src]="image | productImage"
       class="w-full object-cover animate-fadeIn" />
   </figure></div>
+
+}@empty {
+  <div class="swiper-slide">
+    <img
+    [src]="null | productImage" alt="product" class="w-full object-cover animate-fadeIn">
+  </div>
 }
 
   </div>
