@@ -2,7 +2,7 @@ import { HttpClient, HttpHandlerFn } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
 import { Gender, Product, ProductsResponse } from '../interfaces/product.interface';
-import { environment } from 'src/environments/environment.development';
+import { environment } from 'src/environments/environment';
 import { User } from '@/auth/interfaces/user.interface';
 
 const baseUrl = environment.baseUrl

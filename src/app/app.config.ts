@@ -7,8 +7,10 @@ import { loggingInterceptor } from './shared/components/interceptors/logging.int
 import { authInterceptor } from './auth/interceptor/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes, withHashLocation()),
-     provideHttpClient(
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes, withHashLocation()),
+    provideHttpClient(
       withFetch(),
       withInterceptors([
         authInterceptor])
